@@ -1,0 +1,64 @@
+type Query {
+    hero(episode: Episode): Character
+    human(id: ID!): Human
+    droid(id: ID!): Droid
+    # Novas Queries
+    humans: [Human!]!
+    starships: [Starship!]!
+    character(id: ID!): Character
+}
+
+type Mutation {
+    createReview(episode: Episode!, review: ReviewInput!): Review
+    # Novas Mutations
+    createHuman(id: ID!, name: String!, height: Float): Human
+    createDroid(id: ID!, name: String!, primaryFunction: String): Droid
+    createStarship(id: ID!, name: String!, length: Float): Starship
+    addFriend(characterId: ID!, friendId: ID!): Character
+}
+
+interface Character {
+    id: ID!
+    name: String!
+    friends: [Character]
+    appearsIn: [Episode!]!
+}
+
+type Human implements Character {
+    id: ID!
+    name: String!
+    friends: [Character]
+    appearsIn: [Episode!]!
+    homePlanet: String
+    height: Float
+}
+
+type Droid implements Character {
+    id: ID!
+    name: String!
+    friends: [Character]
+    appearsIn: [Episode!]!
+    primaryFunction: String
+}
+
+type Starship {
+    id: ID!
+    name: String!
+    length: Float
+}
+
+type Review {
+    stars: Int!
+    commentary: String
+}
+
+input ReviewInput {
+    stars: Int!
+    commentary: String
+}
+
+enum Episode {
+    NEWHOPE
+    EMPIRE
+    JEDI
+}
